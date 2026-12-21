@@ -1,0 +1,36 @@
+name: Segredos (gitleaks)
+
+# Este repositório é PÚBLICO: um segredo que entra num commit fica exposto na hora.
+# O gitleaks varre os commits de todo pull request, o push na main e, toda segunda
+# às 06:00 de Brasília, o histórico inteiro. Segredo encontrado reprova o job.
+# Mesmo action, hash e versão do gitleaks do repositório agencia100
+# (.github/workflows/auditoria-seguranca.yml).
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  gitleaks:
+    name: Segredos (gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Segredos no código e no histórico (gitleaks, bloqueia)
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: "false"
+          GITLEAKS_VERSION: "8.30.1"

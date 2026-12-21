@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "nferapido": {
+      "type": "http",
+      "url": "https://api.nferapido.com.br/mcp"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "br.com.nferapido/conector",
+  "title": "NFeRápido",
+  "description": "Notas fiscais do Brasil: consulte NF-e, NFS-e e CT-e e emita com prévia. Brazilian e-invoicing.",
+  "version": "1.0.0",
+  "websiteUrl": "https://nferapido-docs.netlify.app/guide/conector-claude",
+  "repository": {
+    "url": "https://github.com/valedosul55-sketch/nferapido-conector",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://app.nferapido.com.br/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.nferapido.com.br/mcp"
+    }
+  ]
+}

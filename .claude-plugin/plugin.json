@@ -1,0 +1,25 @@
+{
+  "name": "nferapido",
+  "displayName": "NFeRápido",
+  "version": "1.0.0",
+  "description": "Consulte as notas fiscais da sua empresa na NFeRápido e emita NF-e e NFS-e em dois passos, com prévia e a sua confirmação. Cancelar nota e carta de correção também pedem confirmação.",
+  "author": {
+    "name": "NFeRápido",
+    "url": "https://nferapido.com.br"
+  },
+  "homepage": "https://nferapido-docs.netlify.app/guide/conector-claude",
+  "documentationUrl": "https://nferapido-docs.netlify.app/guide/conector-claude",
+  "repository": "https://github.com/valedosul55-sketch/nferapido-conector",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://nferapido.com.br/privacidade",
+  "termsOfServiceUrl": "https://nferapido.com.br/termos",
+  "icon": "./icon.png",
+  "keywords": [
+    "nota fiscal",
+    "nf-e",
+    "nfs-e",
+    "sefaz",
+    "fiscal",
+    "brasil"
+  ]
+}
