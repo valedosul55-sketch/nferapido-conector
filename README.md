@@ -1,37 +1,22 @@
-# Conector da NFeRápido
+# NFeRápido
 
-A [NFeRápido](https://nferapido.com.br) é um emissor brasileiro de documentos fiscais eletrônicos. Este conector liga um
-assistente de IA à sua empresa na NFeRápido: você pergunta pelas notas emitidas e recebidas, pelo status de uma nota ou da
-SEFAZ, e pede a emissão de NF-e e NFS-e numa conversa. **Nada é emitido sem prévia:** o assistente mostra a nota como ela
-vai sair e só emite depois que você confirma. Cancelar nota e carta de correção também pedem a sua confirmação.
+A [NFeRápido](https://nferapido.com.br) é um emissor brasileiro de documentos fiscais eletrônicos. Este plugin liga o Claude
+à sua empresa na NFeRápido: você pergunta pelas notas emitidas e recebidas, pelo status de uma nota ou da SEFAZ, e pede a
+emissão de NF-e e NFS-e numa conversa. **Nada é emitido sem prévia:** o Claude mostra a nota como ela vai sair e só emite
+depois que você confirma. Cancelar nota e carta de correção também pedem a sua confirmação.
 
-Este repositório traz só os arquivos de instalação e as instruções de uso. O servidor roda na NFeRápido, em
-`https://api.nferapido.com.br/mcp` (MCP por HTTP, com login OAuth).
+O servidor roda na NFeRápido; este plugin traz o conector e as instruções de uso.
 
 ## Antes de conectar
 
-- Uma conta na NFeRápido, com acesso à empresa que o assistente vai usar.
+- Uma conta na NFeRápido, com acesso à empresa que o Claude vai usar.
 - Para emitir de verdade, a empresa liberada para produção. Ao conectar você pode marcar **Só homologação** para testar
   sem emitir nota real.
 
-No primeiro uso, o assistente abre a página da NFeRápido: você entra com o seu login, escolhe a empresa, decide se autoriza
-a emissão e confirma.
+No primeiro uso, o Claude abre a página da NFeRápido: você entra com o seu login, escolhe a empresa, decide se autoriza a
+emissão e confirma.
 
-## Instalar
-
-**Claude:** em Configurações → Conectores → Explorar, procure "NFeRápido" e clique em Conectar
-(ou abra <https://claude.ai/directory/connectors/nferapido>).
-
-**Claude Code:**
-
-```bash
-claude mcp add --transport http nferapido https://api.nferapido.com.br/mcp
-```
-
-**Outros assistentes com MCP remoto:** adicione um conector com o endereço `https://api.nferapido.com.br/mcp` e entre com a
-sua conta quando ele pedir.
-
-## Ferramentas
+## O que dá para fazer
 
 | Ferramenta | O que faz |
 |---|---|
@@ -52,38 +37,38 @@ sua conta quando ele pedir.
 
 As cinco últimas só aparecem se você autorizar a emissão ao conectar.
 
-## Exemplos
+## Exemplos de pedidos
 
 - "Liste as minhas NFS-e de dezembro."
 - "A SEFAZ de São Paulo está no ar?"
 - "Qual é a inscrição estadual deste CNPJ em Minas Gerais?"
 - "Qual é o crédito presumido na compra de arroz em casca de um produtor rural?"
-- "Prepare uma NFS-e de R$ 1.500,00 para este tomador, com esta descrição." (o assistente mostra a prévia e espera o seu sim)
+- "Prepare uma NFS-e de R$ 1.500,00 para este tomador, com esta descrição." (o Claude mostra a prévia e espera o seu sim)
 
-## O que o conector não faz
+## O que o plugin não faz
 
 Não emite NFC-e, CT-e nem MDF-e (só consulta), não gera boleto nem movimenta dinheiro, não faz consultas pagas e não mexe
 em usuários, certificados ou configurações. Ele não devolve o XML inteiro na conversa: devolve os endereços.
 
 ## Privacidade, desconexão e suporte
 
-O assistente recebe os dados que você pedir das notas e do cadastro da empresa, e cada chamada usa o seu login. A
+O Claude recebe os dados que você pedir das notas e do cadastro da empresa, e cada chamada usa o seu login. A
 [Política de Privacidade](https://nferapido.com.br/privacidade) e os [Termos de Uso](https://nferapido.com.br/termos)
 descrevem o tratamento. Para desconectar, abra Configurações → Conectores no painel da NFeRápido e clique em Revogar, ou
-remova o conector no assistente.
+remova o conector no Claude.
 
 Documentação: <https://nferapido-docs.netlify.app/guide/conector-claude>. Suporte: <suporte@nferapido.com.br>.
 
 ## In English
 
 NFeRápido is a Brazilian electronic invoicing platform (NF-e, NFS-e, NFC-e and CT-e in production; MDF-e in the test
-environment). This repository holds the install files for its remote MCP server (`https://api.nferapido.com.br/mcp`,
-Streamable HTTP with OAuth). The assistant can read your company's issued and received invoices, check SEFAZ status and
-tax registrations, estimate the IBS/CBS reform taxes, and issue NF-e and NFS-e in two steps: it shows a preview and only
+environment). With this plugin, Claude can read your company's issued and received invoices, check SEFAZ status and tax
+registrations, estimate the IBS/CBS reform taxes, and issue NF-e and NFS-e in two steps: it shows a preview and only
 issues after you confirm. Cancelling an invoice and sending a correction letter also ask for your confirmation. The
 product and the tools are in Brazilian Portuguese.
 
 ## Licença
 
-MIT. A licença cobre os arquivos deste repositório, não o serviço da NFeRápido, e não dá direito ao nome nem à marca
-NFeRápido.
+Arquivos deste plugin sob a licença MIT. O serviço segue os [Termos de Uso](https://nferapido.com.br/termos). A licença
+não dá direito ao nome nem à marca NFeRápido. Empresa: REFEICARD ADMINISTRADORA DE CONVENIOS E TURISMO LTDA,
+CNPJ 00.801.272/0001-90.
