@@ -13,7 +13,7 @@
   "license": "MIT",
   "privacyPolicyUrl": "https://nferapido.com.br/privacidade",
   "termsOfServiceUrl": "https://nferapido.com.br/termos",
-  "icon": "./icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "nota fiscal",
     "nf-e",
