@@ -44,6 +44,7 @@ sua conta quando ele pedir.
 | `notas_recebidas` | lista NF-e e CT-e emitidos por terceiros contra o seu CNPJ |
 | `simular_ibs_cbs` | simula o IBS e a CBS da reforma tributária para um valor |
 | `credito_presumido_rural` | percentual do crédito presumido de IBS e CBS na compra de produtor rural, por produto ou NCM, e o valor do crédito |
+| `ibs_cbs_por_ncm` | tratamento de IBS e CBS de um produto (NCM ou nome) pela LC 214/2025: a regra geral e cada alíquota zero ou redução, com anexo e item da lei, CST, cClassTrib, a alíquota do ano e a situação no validador da Receita Federal |
 | `preparar_nfe` | monta a prévia de uma NF-e, sem emitir |
 | `preparar_nfse` | monta a prévia de uma NFS-e, sem emitir |
 | `emitir_previa` | emite a prévia que você viu e confirmou |
