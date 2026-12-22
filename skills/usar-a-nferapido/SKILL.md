@@ -30,6 +30,12 @@ o login da própria pessoa, e valem para UMA empresa: a que ela escolheu ao cone
   (LC 214/2025, art. 168), pela tabela do ano (Portaria 17/2026): busca por nome do produto ou por NCM e, com o `valor_pago`, devolve o
   valor do crédito. Os percentuais mudam a cada ano: informe `data_da_compra` quando não for hoje. É informação da tabela,
   não apuração: quem decide o aproveitamento é a empresa com o contador dela.
+- `ibs_cbs_por_ncm` dá o tratamento de IBS e CBS de um produto pela LC 214/2025: para um NCM (inteiro ou o começo, ex.:
+  1006.30) ou nome de produto, a regra geral e cada alíquota zero ou redução ligada a ele (anexo e item da lei, CST,
+  cClassTrib e a alíquota do ano), com a situação de cada uma no validador da Receita Federal. O resultado é uma lista: o
+  mesmo NCM pode ter mais de um tratamento, e o texto do item da lei é a condição de cada um, então mostre-o junto. A tabela
+  vale para um ano: informe `data` quando a operação não for deste ano. É informação geral, que não substitui a análise da
+  operação; medicamentos e os anexos marcados como pendentes ainda não estão na tabela.
 
 ## Emitir NF-e ou NFS-e: sempre em dois passos
 
